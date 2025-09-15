@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zeesu Fusion Cinema</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto+Slab:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* General Styles */
+        :root {
+            --primary: #F4511E;
+            --primary-dark: #E64A19;
+            --secondary: #2C3E50;
+            --accent: #3498DB;
+            --dark: #1A1A1A;
+            --light: #FFFFFF;
+            --gray: #D7DBDD;
+            --dark-gray: #2C2C2C;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--dark);
+            color: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header */
+        header {
+            background: rgba(26, 26, 26, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+            border-bottom: 2px solid var(--primary);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Roboto Slab', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            font-size: 2rem;
+            color: var(--accent);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        nav ul li {
+            position: relative;
+        }
+        
+        nav ul li a {
+            color: var(--gray);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 5px 0;
+        }
+        
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--primary);
+            transition: width 0.3s ease;
+        }
+        
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+        
+        .nav-buttons {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border: none;
+            box-shadow: 0 4px 15px rgba(244, 81, 30, 0.4);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(244, 81, 30, 0.6);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--gray);
+            border: 1px solid var(--primary);
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(244, 81, 30, 0.1);
+        }
+        
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            color: var(--primary);
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 80vh;
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            margin-bottom: 40px;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to right, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.5));
+            z-index: 1;
+        }
+        
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://dnm.nflximg.net/api/v6/BvVbc2Wxr2w6QuoANoSpJKEIWjQ/AAAAQRr82vYmwvCWXrj02byZRbaJ8PfV35VmnLBlzGQ_qpbduoNntZiPBvpIyDcLt29irtrSanZHaJC1d2pXDrOZ1S-PaWC6vWBo6lHqqaEy7BjgGhr8EJrK12k4dae-LXCo0aRWObacl2vHlgX7e22GA0uLUfc.jpg?r=7b9');
+            background-size: cover;
+            background-position: center;
+            z-index: 0;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 650px;
+            padding: 0 20px;
+        }
+        
+        .hero-content h1 {
+            font-family: 'Roboto Slab', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            line-height: 1.2;
+            text-shadow: 3px 3px 10px rgba(0, 0, 0, 0.8);
+        }
+        
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 500px;
+        }
+        
+        .search-container {
+            position: relative;
+            max-width: 500px;
+            margin-top: 20px;
+        }
+        
+        .search-bar {
+            display: flex;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 50px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .search-bar input {
+            flex: 1;
+            padding: 15px 20px;
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 1rem;
+        }
+        
+        .search-bar input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .search-bar button {
+            padding: 15px 25px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border: none;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .search-bar button:hover {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+        }
+        
+        /* Section Titles */
+        .section-title {
+            font-family: 'Roboto Slab', serif;
+            font-size: 2.2rem;
+            margin: 40px 0 25px;
+            position: relative;
+            padding-left: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .section-title::before {
+            content: '';
+            width: 5px;
+            height: 30px;
+            background: var(--primary);
+            margin-right: 10px;
+            border-radius: 10px;
+        }
+        
+        /* Video Gallery */
+        .video-gallery {
+            margin: 40px 0;
+        }
+        
+        .video-cards {
+            display: flex;
+            gap: 20px;
+            overflow-x: auto;
+            padding: 15px 5px;
+            scroll-behavior: smooth;
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        
+        .video-cards::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .video-card {
+            flex: 0 0 auto;
+            width: 200px;
+            background: var(--dark-gray);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .video-card:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+        }
+        
+        .video-card img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .video-card-content {
+            padding: 15px;
+        }
+        
+        .video-card h3 {
+            font-size: 1rem;
+            margin-bottom: 5px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .video-card p {
+            font-size: 0.85rem;
+            color: var(--gray);
+            margin-top: 5px;
+        }
+        
+        /* Featured Videos */
+        .featured-videos {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+        
+        .video-item {
+            background: var(--dark-gray);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .video-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .video-item iframe {
+            width: 100%;
+            height: 180px;
+            border: none;
+            display: block;
+        }
+        
+        .video-item-content {
+            padding: 15px;
+        }
+        
+        .video-item-content p {
+            font-weight: 500;
+            margin-top: 10px;
+        }
+        
+        /* Promo Section */
+        .promo-section {
+            position: relative;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            margin: 60px 0;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+        
+        .promo-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://imgix.hoyts.com.au/mx/headers/encanto-reo-maori-488f36c9.jpg?fit=crop&auto=compress%2Cformat&crop=faces%2Centropy&w=2280&h=600');
+            background-size: cover;
+            background-position: center;
+            z-index: 0;
+        }
+        
+        .promo-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to right, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.4));
+            z-index: 1;
+        }
+        
+        .promo-content {
+            position: relative;
+            z-index: 2;
+            max-width: 600px;
+            padding: 0 30px;
+        }
+        
+        .promo-content h2 {
+            font-family: 'Roboto Slab', serif;
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .promo-content p {
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+        }
+        
+        /* Movie Spotlight */
+        .movie-spotlight {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin: 50px 0;
+            align-items: center;
+        }
+        
+        .spotlight-video {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .spotlight-video iframe {
+            width: 100%;
+            height: 300px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        
+        .spotlight-content {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .spotlight-content h2 {
+            font-family: 'Roboto Slab', serif;
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        .spotlight-content .rating {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        
+        .stars {
+            color: gold;
+            display: flex;
+            gap: 3px;
+        }
+        
+        /* Footer */
+        .footer {
+            background: linear-gradient(to bottom, #0f0f0f, #1A1A1A);
+            padding: 60px 0 30px;
+            margin-top: 60px;
+            position: relative;
+        }
+        
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-section h3 {
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--accent);
+        }
+        
+        .footer-section p {
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary);
+            transform: translateX(5px);
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--dark-gray);
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            background: var(--primary);
+            transform: translateY(-5px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+        
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            opacity: 0;
+            visibility: hidden;
+            z-index: 999;
+            box-shadow: 0 5px 15px rgba(244, 81, 30, 0.5);
+        }
+        
+        .back-to-top.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .back-to-top:hover {
+            background: var(--primary-dark);
+            transform: translateY(-5px);
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 1024px) {
+            .hero-content h1 {
+                font-size: 3rem;
+            }
+        }
+        
+        @media (max-width: 900px) {
+            .menu-toggle {
+                display: block;
+            }
+            
+            nav {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                width: 280px;
+                height: calc(100vh - 70px);
+                background: rgba(26, 26, 26, 0.98);
+                backdrop-filter: blur(10px);
+                transition: all 0.4s ease;
+                z-index: 999;
+                padding: 30px;
+                box-shadow: -5px 0 15px rgba(0, 0, 0, 0.2);
+            }
+            
+            nav.active {
+                right: 0;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .nav-buttons {
+                flex-direction: column;
+                margin-top: 20px;
+                gap: 10px;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero {
+                height: 70vh;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero-content p {
+                font-size: 1rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .movie-spotlight {
+                flex-direction: column;
+            }
+            
+            .promo-content h2 {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .logo {
+                font-size: 1.5rem;
+            }
+            
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            
+            .search-bar {
+                flex-direction: column;
+                border-radius: 10px;
+            }
+            
+            .search-bar input {
+                padding: 12px 15px;
+            }
+            
+            .search-bar button {
+                border-radius: 0 0 10px 10px;
+                padding: 12px;
+            }
+            
+            .video-card {
+                width: 160px;
+            }
+            
+            .featured-videos {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <spam style="color: rgb(255, 51, 0);">Zeesu</spam> Fusion Cinema
+            </div>
+            
+            <div class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <nav id="nav">   
+                <div class="nav-buttons">
+                                    <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Movies</a></li>
+                    <li><a href="#">Series</a></li>
+                    <li><a href="#">Premium</a></li>
+                    <li><a href="#">Support</a></li>
+                </ul>
+                    <a href="" class="btn btn-secondary">Sign In</a>
+                    <a href="https://www.google.com/search?q=zeesu+royalist" class="btn btn-primary">Subscribe</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="container">
+            <div class="hero-content">
+                <h1>Unlimited Movies, TV Shows & More</h1>
+                <p>Watch anywhere. Cancel anytime. Ready to watch? Enter your email to create or restart your membership.</p>
+                
+                <div class="search-container">
+                    <div class="search-bar">
+                        <input type="text" placeholder="Search for movies, series, and more...">
+                        <button><i class="fas fa-search"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- Trending Now Section -->
+        <h2 class="section-title">Trending Now</h2>
+        <section class="video-gallery">
+            <div class="video-cards">
+                <div class="video-card">
+                    <img src="https://d34080pnh6e62j.cloudfront.net/images/mobileLargeImage/17022959011080x605.jpg" alt="Tintin">
+                    <div class="video-card-content">
+                        <h3>Tintin</h3>
+                        <p>Adventure • 2021</p>
+                    </div>
+                </div>
+                
+                <div class="video-card">
+                    <img src="https://i.ytimg.com/vi/qdMQ1tUqTpI/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLCpCjrxQEGaZsD73-ObOB_8pVrwOw" alt="Adventure">
+                    <div class="video-card-content">
+                        <h3>Adventure</h3>
+                        <p>Detective • 2020</p>
+                    </div>
+                </div>
+                
+                <div class="video-card">
+                    <img src="https://i.ytimg.com/vi/IkZrMbrteHE/maxresdefault.jpg" alt="Journey">
+                    <div class="video-card-content">
+                        <h3>Journey</h3>
+                        <p>Epic Adventure • 2022</p>
+                    </div>
+                </div>
+                
+                <div class="video-card">
+                    <img src="https://i.ytimg.com/vi/AFXXeRQjolY/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLAs-z_28UcTfGBmoVc97iQNNUHSjw" alt="Octopus">
+                    <div class="video-card-content">
+                        <h3>Octopus</h3>
+                        <p>Thriller • 2021</p>
+                    </div>
+                </div>
+                
+                <div class="video-card">
+                    <img src="https://miro.medium.com/v2/resize:fit:1400/1*WllMDALgblujLnj9QCAAxA.jpeg" alt="Aquaman">
+                    <div class="video-card-content">
+                        <h3>Aquaman</h3>
+                        <p>Action • 2023</p>
+                    </div>
+                </div>
+                
+                <div class="video-card">
+                    <img src="https://www.sacnilk.com/image/bunnyimagenews.php?newsid=8681" alt="Avatar">
+                    <div class="video-card-content">
+                        <h3>Avatar</h3>
+                        <p>Sci-Fi • 2022</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Videos Section -->
+        <h2 class="section-title">Featured Videos</h2>
+        <section class="featured-videos">
+            <div class="video-item">
+                <iframe src="https://www.youtube.com/embed/TUaR3Mf3PFo" title="Deadpool & Wolverine" allowfullscreen></iframe>
+                <div class="video-item-content">
+                    <p>Deadpool & Wolverine</p>
+                </div>
+            </div>
+            
+            <div class="video-item">
+                <iframe src="https://www.youtube.com/embed/LoIBDOtHoN0" title="The Mask SMOKIN" allowfullscreen></iframe>
+                <div class="video-item-content">
+                    <p>The Mask SMOKIN</p>
+                </div>
+            </div>
+            
+            <div class="video-item">
+                <iframe src="https://www.youtube.com/embed/lPpfK1K1qNU" title="Avengers vs Ultron" allowfullscreen></iframe>
+                <div class="video-item-content">
+                    <p>Avengers vs Ultron</p>
+                </div>
+            </div>
+            
+            <div class="video-item">
+                <iframe src="https://www.youtube.com/embed/BSG5iHK9Scw" title="Hulk vs HulkBuster" allowfullscreen></iframe>
+                <div class="video-item-content">
+                    <p>Hulk vs HulkBuster</p>
+                </div>
+            </div>
+            
+            <div class="video-item">
+                <iframe src="https://www.youtube.com/embed/xbB9O1heqjI" title="Love and Thunder" allowfullscreen></iframe>
+                <div class="video-item-content">
+                    <p>Love and Thunder</p>
+                </div>
+            </div>
+            
+            <div class="video-item">
+                <iframe src="https://www.youtube.com/embed/ET9SHYzMz_4" title="Dark of the Moon" allowfullscreen></iframe>
+                <div class="video-item-content">
+                    <p>Dark of the Moon</p>
+                </div>
+            </div>
+
+            <div class="video-item">
+                <iframe src="https://www.youtube.com/embed/rZikX_fleno" allowfullscreen></iframe> 
+                <div class="video-item-content">
+                    <p>Jungle Jail</p>
+                </div>
+            </div>
+
+            <div class="video-item">
+                <iframe src="https://www.youtube.com/embed/R5mB0suWT7o" allowfullscreen></iframe>
+                <div class="video-item-content">
+                    <p>MJ meets the Spideys</p>
+                </div>
+            </div>
+
+            <div class="video-item">
+                <iframe src="https://www.youtube.com/embed/24UAWtIEGIg" allowfullscreen></iframe>
+                <div class="video-item-content">
+                    <p>Doctor Strange the M..</p>
+                </div>
+            </div>
+
+
+            <div class="video-item">
+                <iframe src="https://www.youtube.com/embed/fPyGnlct1o0" allowfullscreen></iframe>
+                <div class="video-item-content">
+                    <p>Man of Steel Smallvill</p>
+                </div>
+            </div>
+
+
+            <div class="video-item">
+                <iframe src="https://www.youtube.com/embed/sfIwFJwjgSM" allowfullscreen></iframe>
+                <div class="video-item-content">
+                    <p>Bce лучшие сэйвы из</p>
+                </div>
+            </div>
+
+            <div class="video-item">
+                <iframe src="https://www.youtube.com/embed/gCuoVMmes4c" allowfullscreen></iframe>
+                <div class="video-item-content">
+                    <p>Kung Fu Hustle</p>
+                </div>
+            </div>
+
+            <div class="video-item">
+                <iframe src="https://www.youtube.com/embed/2DadXFK7oDU" allowfullscreen></iframe>
+                <div class="video-item-content">
+                    <p>कुंग फू मास्टर को मारना</p>
+                </div>
+            </div>
+
+            <div class="video-item">
+                <iframe src="https://www.youtube.com/embed/H1_IV20AsLM" allowfullscreen></iframe>
+                <div class="video-item-content">
+                    <p>HE-MAN Final Trailer</p>
+                </div>
+            </div>
+
+            <div class="video-item">
+                <iframe src="https://www.youtube.com/embed/u8VZj23Pdxk" allowfullscreen></iframe>
+                <div class="video-item-content">
+                    <p>Jumanji: The Next Leve</p>
+                </div>
+            </div>
+            
+            <div class="video-item">
+                <iframe src="https://www.youtube.com/embed/SLD9xzJ4oeU" allowfullscreen></iframe>
+                <div class="video-item-content">
+                    <p>Thor vs Hulk Fight</p>
+                </div>
+            </div>
+
+            <div class="video-item">
+                <iframe src="https://www.youtube.com/embed/1lJ6_HE4Dnw" allowfullscreen></iframe>
+                <div class="video-item-content">
+                    <p>Black Panther Chase</p>
+                </div>
+            </div>
+
+            <div class="video-item">
+                <iframe src="https://www.youtube.com/embed/u0cPWB-HVVo" allowfullscreen></iframe>
+                <div class="video-item-content">
+                    <p>Optimus Prime VS Bum</p>
+                </div>
+            </div>
+
+            <div class="video-item">
+                <iframe src="https://www.youtube.com/embed/Gc61bl_lFb8" allowfullscreen></iframe>
+                <div class="video-item-content">
+                    <p>ALL the Best Moments</p>
+                </div>
+            </div>
+
+            <div class="video-item">
+                <iframe src="https://www.youtube.com/embed/yngKXEBALE0" allowfullscreen></iframe>
+                <div class="video-item-content">
+                    <p>Batman v Superma</p>
+                </div>
+            </div>
+
+            <div class="video-item">
+                <iframe src="https://www.youtube.com/embed/vnEX16_CoRI" allowfullscreen></iframe>
+                <div class="video-item-content">
+                    <p>The Final Boss Battles</p>
+                </div>
+            </div>
+
+            <div class="video-item">
+                <iframe src="https://www.youtube.com/embed/wkx7w72WXcM" allowfullscreen></iframe>
+                <div class="video-item-content">
+                    <p>Top Grossing Kaiju Move</p>
+                </div>
+            </div>
+
+            <div class="video-item">
+                <iframe src="https://www.youtube.com/embed/PjJofEuSA78" allowfullscreen></iframe>
+                <div class="video-item-content">
+                    <p>Iron Man vs Terrorists</p>
+                </div>
+            </div>
+
+            <div class="video-item">
+                <iframe src="https://www.youtube.com/embed/f0KcMkqGLKk" allowfullscreen></iframe>
+                <div class="video-item-content">
+                    <p>Insulting Roles</p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Promo Section -->
+        <section class="promo-section">
+            <div class="promo-bg"></div>
+            <div class="promo-content">
+                <h2>Watch Disney's Encanto</h2>
+                <p>Only on Zeesu Fusion Cinema, Watch and make your day fun and happy with the magical Madrigal family.</p>
+                <a href="https://www.google.com/search?q=zeesu+royalist" class="btn btn-primary">Watch Now</a>
+            </div>
+        </section>
+
+        <!-- Movie Spotlight -->
+        <h2 class="section-title">Movie Spotlight</h2>
+        <section class="movie-spotlight">
+            <div class="spotlight-video">
+                <iframe src="https://www.youtube.com/embed/CaimKeDcudo" title="Disney's Encanto" allowfullscreen></iframe>
+            </div>
+            
+            <div class="spotlight-content">
+                <h2>Disney's Encanto</h2>
+                <p>Encanto tells the tale of an extraordinary family, the Madrigals, who live hidden in the mountains of Colombia, in a magical house, in a vibrant town.</p>
+                
+                <div class="rating">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <span>4.5/5</span>
+                </div>
+                
+                <a href="#" class="btn btn-primary">Watch Trailer</a>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About Us</h3>
+                    <p>Zeesu Fusion Cinema provides the latest movies, shows, and video content for your entertainment needs. Experience cinema like never before.</p>
+                    <div class="social-icons">
+                        <a href="https://www.linkedin.com/in/mohammad-jishan-4361972ba/"><i class="fab fa-linkedin"></i></a>
+                        <a href="https://www.facebook.com/p/Zeesu-Royalist-100064169071412/"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://x.com/zeesuroyalist"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.instagram.com/zeesu_royalist/"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.youtube.com/@zeesu_royalist"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Movies</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Series</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Premium</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Support</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <p><i class="fas fa-envelope"></i> rzeesu@gmail.com</p>
+                    <p><i class="fas fa-phone"></i> +91 9999730618</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Kalka Ji, New Delhi</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe to our newsletter for the latest updates and offers.</p>
+                    <div class="search-bar">
+                        <input type="email" placeholder="Your Email">
+                        <button><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>Powered by The Zeesu Royalist Company</p>
+                <p>&copy; 2024 Zeesu Fusion Cinema. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Menu Toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const nav = document.getElementById('nav');
+        
+        menuToggle.addEventListener('click', () => {
+            nav.classList.toggle('active');
+            menuToggle.classList.toggle('active');
+        });
+    </script>
+</body>
+</html>
